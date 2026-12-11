@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Secret Santa at Thread Winter 2026</title>
+  <meta name="description" content="Secret Santa at Thread Winter 2026, Friday, December 18th" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#6f83b8" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="scenes" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main>
+    <header class="masthead">
+      <h1 class="title"><span class="t1">Secret Santa</span> <span class="t2">at Thread</span> <span class="t3">Winter 2026</span></h1>
+      <p class="date-pill">★ Friday, December 18th ★ <span id="countdown"></span></p>
+    </header>
+
+    <!-- 1 · Login -->
+    <section id="login" class="card">
+      <h2>Who's there?</h2>
+      <form id="loginForm" autocomplete="off" novalidate>
+        <label for="name">First Name</label>
+        <input id="name" name="name" type="text" autocapitalize="words" spellcheck="false" placeholder="e.g. Casey" required />
+        <label for="pw">Password</label>
+        <div class="pw-wrap">
+          <input id="pw" name="pw" type="password" autocapitalize="none" spellcheck="false" placeholder="your secret word" required />
+          <button type="button" class="peek" id="peek" aria-label="Show password">👀</button>
+        </div>
+        <button type="submit" class="btn" id="loginBtn">Open the hat 🎩</button>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+      <p class="hint">Not case-sensitive. Forgot your password? Ask the organizer.</p>
+    </section>
+
+    <!-- 2 · Draw from the hat -->
+    <section id="draw" class="card" hidden>
+      <h2>Hi, <span id="hello"></span>!</h2>
+      <p class="sub" id="drawSub">Reach into the hat to find out who you're getting a gift for.</p>
+
+      <div class="hat-stage" id="hatStage">
+        <div class="decoys" id="decoys"></div>
+        <svg class="hat" viewBox="0 0 300 250" aria-hidden="true">
+          <!-- back of the opening -->
+          <ellipse cx="150" cy="62" rx="118" ry="30" fill="#1b1b1b" />
+          <ellipse cx="150" cy="64" rx="92" ry="20" fill="#000" />
+          <!-- slips poking out -->
+          <g class="slips">
+            <rect x="104" y="30" width="26" height="40" rx="2" fill="#fffdf2" stroke="#1b1b1b" stroke-width="2.5" transform="rotate(-14 117 50)" />
+            <rect x="136" y="22" width="26" height="44" rx="2" fill="#fff6dc" stroke="#1b1b1b" stroke-width="2.5" transform="rotate(4 149 44)" />
+            <rect x="168" y="30" width="26" height="40" rx="2" fill="#fffdf2" stroke="#1b1b1b" stroke-width="2.5" transform="rotate(16 181 50)" />
+          </g>
+          <!-- crown (upside down) -->
+          <path d="M 64 66 L 76 222 Q 150 240 224 222 L 236 66 Q 150 92 64 66 Z" fill="#232323" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round" />
+          <path d="M 92 92 L 100 210" stroke="#3f3f3f" stroke-width="8" stroke-linecap="round" />
+          <!-- band + holly -->
+          <path d="M 66 88 Q 150 114 234 88 L 232 118 Q 150 144 68 118 Z" fill="#d64541" stroke="#1b1b1b" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M 190 116 q 12 -20 34 -12 q -6 6 -2 14 q -10 -2 -14 6 q -8 -10 -18 -8 Z" fill="#2e7d4f" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round" />
+          <circle cx="188" cy="118" r="6" fill="#d64541" stroke="#1b1b1b" stroke-width="2" />
+          <circle cx="198" cy="124" r="6" fill="#d64541" stroke="#1b1b1b" stroke-width="2" />
+          <!-- front of brim -->
+          <path d="M 32 62 Q 40 98 150 100 Q 260 98 268 62 Q 262 92 150 94 Q 38 92 32 62 Z" fill="#2c2c2c" stroke="#1b1b1b" stroke-width="3.5" stroke-linejoin="round" />
+          <ellipse cx="150" cy="62" rx="118" ry="30" fill="none" stroke="#1b1b1b" stroke-width="4" />
+        </svg>
+        <div class="chosen-slip" id="chosenSlip"></div>
+      </div>
+
+      <button class="btn" id="drawBtn">Pull a name from the hat ✨</button>
+
+      <div class="reveal" id="reveal" hidden>
+        <p class="reveal-lead">You're the Secret Santa for…</p>
+        <div class="paper">
+          <div class="portrait" id="portrait"></div>
+          <p class="target" id="target"></p>
+        </div>
+        <p class="shh">🤫 Shh… keep it a secret!</p>
+      </div>
+    </section>
+
+    <!-- 3 · Instructions -->
+    <section id="instructions" class="card" hidden>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-icon">🎁</span>
+          <div>
+            <h3>A small, thoughtful gift</h3>
+            <p>Pick out something small and thoughtful for your person. No need to spend much at all; the best gifts simply say: <em>“I see you.”</em></p>
+          </div>
+        </li>
+        <li>
+          <span class="step-icon">✉️</span>
+          <div>
+            <h3>A letter of encouragement</h3>
+            <p>Before Thread, or in the quiet stretch between check-in and the gift exchange, set aside some time to write your person a letter. Encourage them in the season they're in or the year ahead: share how you're praying for them and how you hope to walk alongside them.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-icon">🤫</span>
+          <div>
+            <h3>Keep it a secret</h3>
+            <p>Don't tell anyone who you drew! Bring your gift and letter to Thread on <strong>Friday, December 18th</strong> for the exchange.</p>
+          </div>
+        </li>
+      </ol>
+      <button class="link-btn" id="logout">Not you? Log out</button>
+    </section>
+
+    <section class="card verse">
+      <p>“Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Saviour, which is Christ the Lord.”</p>
+      <p class="ref">Luke 2:10-11</p>
+    </section>
+  </main>
+
+  <div id="confetti" aria-hidden="true"></div>
+
+  <script src="js/people.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/secrets.js"></script>
+  <script src="js/snow.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
