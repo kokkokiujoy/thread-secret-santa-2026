@@ -99,7 +99,7 @@ window.LOOKS = {
     skin: '#e2b48c', hairColor: '#4a423d', back: null, front: 'buzz',
     eyes: 'dot', mouth: 'open',
     winter: { coat: '#3a3a3a', scarf: '#d64541', hat: 'beanie', hatColor: '#d64541', pants: '#2c2c34' },
-    casual: { top: '#ffffff', type: 'bowtie', bottom: '#2b2b2b', bottomType: 'pants' },
+    casual: { top: '#4f7cc9', type: 'polo', inner: '#ffffff', bottom: '#3a3f4a', bottomType: 'pants' },
   },
 };
 

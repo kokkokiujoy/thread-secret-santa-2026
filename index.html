@@ -17,6 +17,19 @@
   <div id="scenes" aria-hidden="true"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
 
+  <audio id="song" src="audio/linus-and-lucy.mp3" loop preload="auto" autoplay></audio>
+  <button id="soundBtn" class="sound-btn" type="button" aria-pressed="true" aria-label="Mute music">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M 8 16 L 14 16 L 22 9 L 22 31 L 14 24 L 8 24 Z" fill="#fff" stroke="#1b1b1b" stroke-width="2.6" stroke-linejoin="round"/>
+      <g class="waves" fill="none" stroke="#1b1b1b" stroke-width="2.6" stroke-linecap="round">
+        <path d="M 26.5 15.5 Q 29.5 20 26.5 24.5"/><path d="M 30 11.5 Q 35.5 20 30 28.5"/>
+      </g>
+      <g class="cross" stroke="#1b1b1b" stroke-width="2.8" stroke-linecap="round">
+        <path d="M 27 15 L 35 25 M 35 15 L 27 25"/>
+      </g>
+    </svg>
+  </button>
+
   <main>
     <header class="masthead">
       <h1 class="title"><span class="t1">Secret Santa</span> <span class="t2">at Thread</span> <span class="t3">Winter 2026</span></h1>
@@ -99,7 +112,7 @@
           <span class="step-icon">✉️</span>
           <div>
             <h3>A letter of encouragement</h3>
-            <p>Before Thread, or in the quiet stretch between check-in and the gift exchange, set aside some time to write your person a letter. Encourage them in the season they're in or the year ahead: share how you're praying for them and how you hope to walk alongside them.</p>
+            <p>Before Thread, or in the quiet stretch between check-in and the gift exchange, set aside some time to write your person a letter. Encourage them in the season they're in or the year ahead: point out qualities you see and appreciate about them and/or share a specific verse or passage of scripture you think could encourage them in this season.</p>
           </div>
         </li>
         <li>
@@ -114,8 +127,11 @@
     </section>
 
     <section class="card verse">
-      <p>“Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Saviour, which is Christ the Lord.”</p>
-      <p class="ref">Luke 2:10-11</p>
+      <p>“Therefore encourage one another and build one another up, just as you are doing.”</p>
+      <p class="ref">1 Thessalonians 5:11 (ESV)</p>
+      <span class="verse-star" aria-hidden="true">★</span>
+      <p>“But exhort one another every day, as long as it is called ‘today,’ that none of you may be hardened by the deceitfulness of sin.”</p>
+      <p class="ref">Hebrews 3:13 (ESV)</p>
     </section>
   </main>
 
@@ -127,5 +143,6 @@
   <script src="js/secrets.js"></script>
   <script src="js/snow.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/music.js"></script>
 </body>
 </html>

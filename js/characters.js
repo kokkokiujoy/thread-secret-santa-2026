@@ -203,6 +203,12 @@
         for (let i = 1; i <= 3; i++) s += `<circle cx="-10" cy="${y0 + T * 0.8 * i / 4}" r="2" fill="${K}"/>`;
       }
       if (t === 'collar') s += ink(`M -16 ${y0 + 6} L -4 ${y0 + 19} L 0 ${y0 + 10} L 4 ${y0 + 19} L 16 ${y0 + 6} Z`, c.inner, 2);
+      if (t === 'polo') {
+        s += ink(`M -17 ${y0 + 8} L -5 ${y0 + 21} L 0 ${y0 + 12} L 5 ${y0 + 21} L 17 ${y0 + 8} Z`, top, 2);
+        s += line(`M 0 ${y0 + 13} L 0 ${y0 + 28}`, 1.6);
+        s += `<circle cx="-2.5" cy="${y0 + 20}" r="1.6" fill="${K}"/><circle cx="-2.5" cy="${y0 + 26}" r="1.6" fill="${K}"/>`;
+        s += line(`M -27 ${y0 + 21} L -20 ${y0 + 21} M 27 ${y0 + 21} L 20 ${y0 + 21}`, 1.6);
+      }
       if (t === 'bowtie') {
         for (let i = 1; i <= 3; i++) s += `<circle cx="0" cy="${y0 + 18 + (T - 22) * i / 4}" r="1.6" fill="#888"/>`;
         s += `<path d="M 0 ${y0 + 15} L -12 ${y0 + 9} L -12 ${y0 + 21} Z M 0 ${y0 + 15} L 12 ${y0 + 9} L 12 ${y0 + 21} Z" fill="${K}" stroke="${K}" stroke-width="1.6" stroke-linejoin="round"/>`;

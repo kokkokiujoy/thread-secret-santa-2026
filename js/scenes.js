@@ -472,6 +472,7 @@
     return s + `</g></svg>`;
   }
 
+  window.SceneBits = { pine, xmasTree, star, gift, lights, cross };
   window.Scenes = {
     list: [
       { id: 'outside', bg: '#6f83b8', floor: '#ffffff', build: outside },
